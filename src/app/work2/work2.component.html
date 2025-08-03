@@ -1,0 +1,297 @@
+<!--div class="rainbow-wrapper"-->
+<!-- First Container(Header )-->
+<div class="container-fluid my-4">
+  <div class="p-4 rounded-3 shadow-sm bg-white border">
+    <!-- Logo -->
+    <div class="mb-3" style="font-size: 16px;">
+      VDT0320 : ข้อมูลที่ต้องการค้นหา
+    </div>
+    <!-- Search Area -->
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <input
+        type="text"
+        class="form-control rounded-3 shadow-sm"
+        placeholder="เลขที่ใบสรุป (USERXXX)"
+        length="30"
+        [(ngModel)] = "vrtid"
+        style="width: 200px;"
+      />
+      <input
+        type="text"
+        placeholder="วันที่"
+        bsDatepicker
+        [bsConfig]="{ maxDate: maxDate }"
+        [(ngModel)]="DateMade"
+        class="form-control rounded-3 shadow-sm"
+        style="max-width: 160px;"
+      />
+      <button class="btn btn-primary px-4"(click)="callSearch()" > <!-- change back to rainbow-->
+        <i class="bi bi-search me-1"></i> ค้นหา
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- Second Container(Body) -->
+<div class="container-fluid my-4">
+  <div class="p-4 rounded-3 shadow-sm bg-white border">
+    <!-- Main Title -->
+    <div class="mb-3" style="font-size: 16px;">VDT0320 : ข้อมูลแบบ ภ.พ.10</div>    
+    <!-- Flex row for left and right containers -->
+    <div class="d-flex">
+      <!-- Left Nested Container -->
+      <div class="position-relative my-4" style="width: 50%; min-width: 320px; margin-left: 0;">
+        <!-- Mini Title floating on the top border -->
+        <div
+            class="position-absolute top-0 translate-middle-y text-muted"
+            style="font-size: 14px; z-index: 1; left: 20px;">
+            ภ.พ.10
+        </div>
+    <div class="p-4 rounded-3 shadow-sm bg-white border">
+      <!-- special text letting user know whether it is editing or not -->
+        <div *ngIf ="isEditing" class="alert alert-info f-flex align-items-center gap-2 mb-3 rounded-3 shadow-sm px-3 py-2">
+          <i class = "bi bi-pencil-fill"></i>
+              กำลังแก้ไขข้อมูล: เล่มที่ <strong>{{bookno}}</strong>,
+              เลขที่ <strong>{{docno}}</strong>
+        </div>
+        <!-- 1st row -->
+        <div class="d-flex gap-3 mb-2">
+            <!-- เล่มที่ -->
+            <div class="d-flex flex-column align-items-start gap-1"style="margin-left: 70px;">
+                <label for="summaryId" class="form-label">เล่มที่</label>
+                    <input
+                        type="text"
+                        class="form-control rounded-3 shadow-sm"
+                        maxlength="15"
+                        [(ngModel)]="bookno"
+                        style="width: 270px;"/>
+            </div>
+            <!-- เลขที่ -->
+            <div class="d-flex flex-column align-items-start gap-1">
+                <label for="summaryId" class="form-label">เลขที่</label>
+                    <input
+                        type="text"
+                        class="form-control rounded-3 shadow-sm"
+                        maxlength="15"
+                        [(ngModel)] = "docno"
+                        style="width: 270px;"/>
+            </div>
+        
+        </div>
+        <!-- 2nd row -->
+        <div class="d-flex gap-3 mb-4">
+            <!-- วันที่จัดทำ ภ.พ.10 -->
+            <div class="d-flex flex-column align-items-start gap-1"style="margin-left: 70px;">
+                <label for="summaryId" class="form-label">วันที่จัดทำ ภ.พ.10</label>
+                    <input
+                        type="text"
+                        class="form-control rounded-3 shadow-sm"
+                        bsDatepicker
+                        placeholder = "DD/MM/YYYY"
+                        [bsConfig]="{ maxDate: maxDate }"
+                        [(ngModel)]="selectedDate"
+                        style="width: 270px;"/>
+            </div>
+            <!-- ยอดซื้อ -->
+            <div class="d-flex flex-column align-items-start gap-1">
+              <label for="purchaseSelect" class="form-label">ยอดซื้อ</label>
+              <select
+                  id="purchaseSelect"
+                  class="form-control rounded-3 shadow-sm"
+                  [(ngModel)]="purchaseamount"
+                  (ngModelChange)="onSelectChange($event)"
+                  style="width: 270px;"
+                >
+                  <option value="" disabled>-- เลือกยอดซื้อ --</option>
+                  <option *ngFor="let item of items" [value]="item.price">
+                    {{ item.name }} - {{ item.price | number:'1.2-2' }}
+                  </option>
+                </select>
+            </div>
+          </div>
+        <!-- 3rd row-->
+         <div class="d-flex gap-3 mb-2">
+            <!-- เลขประจำตัวผู้เสียภาษีอากร -->
+            <div class="d-flex align-items-center gap-1" style="margin-left: 70px;">
+                <label for="summaryId" class="form-label mb-0" style="margin-bottom: 0.2rem;">
+                    เลขประจำตัวผู้เสียภาษีอากร
+                </label>
+                <input
+                    type="text"
+                    class="form-control rounded-3 shadow-sm"
+                    maxlength="17"
+                    placeholder="กรอกเลข13หลัก (x-xxxx-xxxxx-xx-x)"
+                    [(ngModel)] ="personalid"
+                    (input)="formatPersonalId()"
+                    style="width: 330px; margin-left:32px"
+                />
+            </div>
+        </div>
+        <!-- 4th row-->
+         <div class="d-flex gap-3 mb-2">
+            <!-- สาขาที่ -->
+            <div class="d-flex align-items-center gap-1" style="margin-left: 70px;">
+                <label for="summaryId" class="form-label mb-0" style="margin-bottom: 0.2rem ; margin-left : 135px;">
+                    สาขาที่
+                </label>
+                <input
+                    type="text"
+                    class="form-control rounded-3 shadow-sm"
+                    maxlength="5"
+                    placeholder="กรอกเลข5หลัก"
+                    [(ngModel)]="branchno"
+                    style="width: 330px; margin-left:32px"
+                />
+            </div>
+        </div>
+        <!-- 5th row-->
+         <div class="d-flex gap-3 mb-1">
+            <!-- ชื่อสถานประกอบการ -->
+            <div class="d-flex align-items-center gap-1" style="margin-left: 70px;">
+                <label for="summaryId" class="form-label mb-0" style="margin-bottom: 0.2rem;margin-left:44px;">
+                    ชื่อสถานประกอบการ
+                </label>
+                <input
+                    type="text"
+                    class="form-control rounded-3 shadow-sm"
+                    [(ngModel)] = "companyname"
+                    style="width: 330px; margin-left:32px"
+                />
+            </div>
+        </div>
+    </div>
+</div>
+      <!-- Right Nested Container -->
+      <div class="position-relative ms-auto" style="width: 48%; min-width: 320px; margin-top: 24px">
+        <!-- Mini Title -->
+       <div
+            class="position-absolute top-0 translate-middle-y text-muted"
+            style="font-size: 14px; z-index: 1; left: 20px;">
+            Vat ภาษี และค่าธรรมเนียม
+        </div>
+        <div class="p-4 rounded-3 shadow-sm bg-white border">
+            <!-- Inner content here -->
+            <div class = "d-flex gap-3 mb-3">
+                <label for="summaryId" class="form-label mb-0" style="margin-bottom: 0.2rem;margin-left:202px;">Vat 7%</label>
+                <span style ="color: green; margin-left:50px;">{{ this.vat.toFixed(2) }}</span>
+            </div>
+            <div class = "d-flex gap-3 mb-3">
+                <label for="summaryId" class="form-label mb-0" style="margin-bottom: 0.2rem;margin-left:59px;">ภาษีที่ได้รับคืน(กรมสรรพากร)</label>
+                <span style ="color: green; margin-left:50px;">{{ this.vrtrate.toFixed(2) }}</span>
+            </div>
+            <div class = "d-flex gap-3 mb-3">
+                <label for="summaryId" class="form-label mb-0" style="margin-bottom: 0.2rem;margin-left:87px;">ภาษีที่ได้รับคืนจากตัวแทน</label>
+                <span style ="color: green; margin-left:50px;">{{ this.vrtrateag.toFixed(2) }}</span>
+            </div>
+            <div class = "d-flex gap-3 mb-3">
+                <label for="summaryId" class="form-label mb-0" style="margin-bottom: 0.2rem;margin-left:105px;">ค่าธรรมเนียมในการคืน</label>
+                <span style ="color: green; margin-left:50px;">{{ this.fare.toFixed(2) }}</span>
+            </div>
+            
+        </div>
+      </div>
+    </div>
+        <div class="d-flex justify-content-center">
+          <div class="d-flex justify-content-center gap-2">
+            <!-- Cancel button (only shows in edit mode) -->
+            <button
+              *ngIf="isEditing"
+              class="btn btn-danger"
+              style="width: 100px;"
+              (click)="cancelEdit()">
+              ยกเลิก
+            </button>
+            <!-- Add and Save button (switching depending on action mode) -->
+           <button
+              class="btn"
+              [ngClass]="isEditing ? 'btn-primary' : 'btn-success'"
+              style="width:150px;"
+              (click)="isEditing ? saveEdit() : addData()"
+            >
+              {{ isEditing ? 'บันทึก' : 'เพิ่ม' }}
+            </button>
+        </div>
+  </div>
+</div>
+<!-- 3rd container-->
+<div class="container-fluid my-4" >
+  <div class="p-4 rounded-3 shadow-sm bg-white border">
+    <!-- nztable -->
+     <nz-table class = "bordered-table"[nzData]="tableData" [nzFrontPagination]="false">
+      <thead>
+        <tr>
+          <th style="text-align: center; vertical-align: middle; width: 130px;">เล่มที่<br>อ้างอิงการขาย</th>
+          <th style="text-align: center; vertical-align: middle; width: 130px;">เลขที่<br>อ้างอิงการขาย</th>
+          <th style="text-align: center; vertical-align: middle; width: 130px;">วันที่จัดทำ<br> ภ.พ.10</th>
+          <th style="text-align: center; vertical-align: middle; width: 150px;">ชื่อสถานประกอบการ</th>
+          <th style="text-align: center; vertical-align: middle; width: 150px;">รายการสินค้า(รายการxราคา/หน่วย)</th>
+          <th style="text-align: center; vertical-align: middle; width: 100px;">ยอดซื้อ</th> 
+          <th style="text-align: center; vertical-align: middle; width: 100px;">ภาษี<br>มูลค่าเพิ่ม</th>
+          <th style="text-align: center; vertical-align: middle; width: 130px;">ภาษีที่ได้รับคืน<br>(กรมสรรพากร)</th>
+          <th style="text-align: center; vertical-align: middle; width: 130px;">ภาษีที่ได้รับคืน<br>(ตัวแทน)</th>
+          <th style="text-align: center; vertical-align: middle; width: 100px;">ค่าธรรมเนียม<br>ในการคืน</th>
+          <th style = "width : 100px"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor ="let row of tableData;let i = index">
+          <td style="text-align: center; vertical-align: middle;">{{row.bookno}}</td>
+          <td style="text-align: center; vertical-align: middle;">{{row.docno}}</td>
+          <td style="text-align: center; vertical-align: middle;">{{ row.selectedDate | tHdate }}</td>
+          <td style="text-align: center; vertical-align: middle;">{{row.companyname}}</td>
+          <td style="text-align: center; vertical-align: middle;">{{ getItemDisplayById(row.ITEM_ID || row.itemId) }}</td>
+          <td style="text-align: center; vertical-align: middle;">{{row.purchaseamount| number:'1.2-2' }}฿</td>
+          <td style="text-align: center; vertical-align: middle;">{{row.vat || row.Vat |number:'1.2-2' }}฿</td>
+          <td style="text-align: center; vertical-align: middle;">{{row.vrtrate| number:'1.2-2' }}฿</td>
+          <td style="text-align: center; vertical-align: middle;">{{row.vrtrateag| number:'1.2-2'}}฿</td>
+          <td style="text-align: center; vertical-align: middle;">{{row.fare| number:'1.2-2' }}฿</td>
+          <td class="text-center">
+              <button class="btn btn-sm btn-outline-primary me-1" (click) ="editRow(row,i)" >
+                <i class="bi bi-pencil-fill"></i>
+              </button>
+              <button class="btn btn-sm btn-outline-danger" (click)="deleteRow(i)" >
+                <i class="bi bi-trash-fill"></i>
+              </button>
+          </td>
+      </tbody>
+</nz-table>
+        <div class="d-flex justify-content-center mt-3 gap-2">
+            <button class="btn px-4" style="background-color: #28a745; color: white; border: none; border-radius: 4px; "(click)="saveAllData()">บันทึก</button>
+            <button class="btn px-4" style="background-color: #dc3545; color: white; border: none; border-radius: 4px; margin-left: 12px"(click)="printReport()">พิมพ์ใบสรุป PDF</button>
+            <button class="btn px-4" style="background-color: #28a745; color: white; border: none; border-radius: 4px; margin-left: 12px"(click)="exportToExcel()">ดาวน์โหลด Excel</button>
+            <button class="btn px-4" style="background-color: #f0ad4e; color: white; border: none; border-radius: 4px; margin-left: 200px"(click)="clearTable()">ล้างออกข้อมูล</button>
+        </div>
+
+  </div>
+</div>
+
+<!-- Modal Backdrop -->
+<div class="modal-backdrop fade show" *ngIf="showModal"></div>
+
+<!-- Modal Dialog -->
+<div class="modal fade show d-block" tabindex="-1" role="dialog" *ngIf="showModal">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content rounded-3 shadow">
+      <div class="modal-header">
+        <h5 class="modal-title">เลือกเลขที่ใบสรุป (Vrtid)</h5>
+        <button type="button" class="btn-close" aria-label="Close" (click)="closeModal()"></button>
+      </div>
+      <div class="modal-body">
+        <ul class="list-group">
+          <li *ngFor="let id of modalData" class="list-group-item list-group-item-action"
+              style="cursor:pointer;" (click)="selectVrtid(id)">
+            {{ id }}
+          </li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeModal()">ปิด</button>
+      </div>
+    </div>
+  </div>
+  
+</div>
+<div echarts [options]="barChartOptions" class="bar-chart-container"></div>
+
+<!--div-->

@@ -1,0 +1,37 @@
+td, th {
+  min-width: 120px;
+  padding: 8px;
+  vertical-align: middle;
+}
+/* In your component's CSS */
+.readonly-cell {
+  min-width: 120px;
+  padding: 6px 12px;
+  display: inline-block;
+}
+
+th, td {
+  text-align: center;
+  vertical-align: middle;
+}
+
+table {
+  margin-left: auto;
+  margin-right: auto;
+  /* Optional: set a max-width or width */
+  /* width: 80%; */
+}
+.navbar-collapse {
+  display: flex !important;
+  justify-content: space-between;
+  align-items: center;
+}
+.custom-searchbar {
+  margin-left: 0 !important;   /* Move fully left */
+  margin-right: 16px;          /* Space before logout icon */
+  /* You can adjust margin-left as needed, e.g. 10px, 20px, etc. */
+}
+.highlight-row {
+  background-color: #e8f5e9; /* light green */
+  font-weight: bold;
+}

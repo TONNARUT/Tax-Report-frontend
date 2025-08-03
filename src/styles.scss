@@ -1,0 +1,135 @@
+// /* You can add global styles to this file, and also import other style files */
+
+// /* Importing Bootstrap SCSS file. */
+// @import "~bootstrap/scss/bootstrap";
+
+// /* Importing Datepicker SCSS file. */
+// @import "~ngx-bootstrap/datepicker/bs-datepicker";
+
+// @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+// body {
+//   font-family: 'Poppins', sans-serif;
+//   background: linear-gradient(135deg, #e0e7ff 0%, #f0fdfa 100%);
+//   color: #5a5a89;
+//   min-height: 100vh;
+// }
+
+// .card, .modal-content {
+//   background: #fff;
+//   border-radius: 1.5rem;
+//   box-shadow: 0 4px 24px 0 rgba(163,201,226,0.10);
+// }
+
+// .btn-primary, .btn-info, .btn-outline-info {
+//   background: #a3c9e2;
+//   border: none;
+//   color: #5a5a89;
+//   font-weight: 600;
+//   border-radius: 2rem;
+//   transition: background 0.2s;
+// }
+// .btn-primary:hover, .btn-info:hover, .btn-outline-info:hover {
+//   background: #b5ead7;
+//   color: #5a5a89;
+// }
+
+// input.form-control, select.form-control, .form-select {
+//   border-radius: 1rem;
+//   border: 1px solid #c7ceea;
+//   background: #f9f9fc;
+//   color: #5a5a89;
+// }
+
+// label {
+//   color: #5a5a89;
+//   font-weight: 600;
+// }
+
+// .table {
+//   background: #fff;
+//   border-radius: 1rem;
+//   overflow: hidden;
+//   color: #5a5a89;
+//   font-family: 'Poppins', sans-serif;
+//   font-size: 1.05rem;
+// }
+
+// .table th {
+//   background: #a3c9e2;
+//   color: #5a5a89;
+//   font-weight: 600;
+//   letter-spacing: 0.5px;
+//   border: none;
+// }
+
+// .table td {
+//   background: #fff;
+//   color: #5a5a89;
+//   border: none;
+// }
+
+// .table-row-even td {
+//   background: #f9f9fc;
+// }
+
+// .table-row-odd td {
+//   background: #fff;
+// }
+
+// .add-user-btn {
+//   background: #b5ead7 !important;
+//   color: #5a5a89 !important;
+//   border-radius: 1.5rem !important;
+//   font-weight: 600;
+//   box-shadow: 0 2px 8px 0 rgba(163,201,226,0.10);
+// }
+
+// .add-user-btn:hover {
+//   background: #f7b7a3 !important;
+//   color: #fff !important;
+// }
+
+// .table thead th, .table thead {
+//   border: none !important;
+// }
+
+// .table-bordered {
+//   border: none !important;
+// }
+
+// ::-webkit-scrollbar {
+//   width: 8px;
+//   background: #e0e7ff;
+// }
+// ::-webkit-scrollbar-thumb {
+//   background: #c7ceea;
+//   border-radius: 4px;
+// }
+
+.custom-rounded-shadow-input {
+  background-color: #f3f6f9 !important;  /* light background */
+  border-radius: 1rem !important;        /* nice round corners */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); /* subtle shadow */
+  border: 1px solid #ccc !important;    /* light border */
+  padding: 0.5rem 1rem !important;       /* comfortable padding */
+  transition: box-shadow 0.3s ease;
+
+  &:focus {
+    box-shadow: 0 0 8px rgba(0, 123, 255, 0.6) !important; /* blue glow on focus */
+    border-color: #007bff !important; /* Bootstrap primary color */
+    outline: none;
+    background-color: #fff !important;
+  }
+}
+
+/* Custom background for containers */
+.custom-bg-container {
+  background-color: #f9f9fb;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+body {
+  font-family: 'Kanit', sans-serif !important;
+}

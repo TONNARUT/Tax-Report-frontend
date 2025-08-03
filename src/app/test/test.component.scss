@@ -1,0 +1,27 @@
+td, th {
+  min-width: 120px;
+  padding: 8px;
+  vertical-align: middle;
+}
+/* In your component's CSS */
+.readonly-cell {
+  min-width: 120px;
+  padding: 6px 12px;
+  display: inline-block;
+}
+
+th, td {
+  text-align: center;
+  vertical-align: middle;
+}
+table {
+  margin-left: auto;
+  margin-right: auto;
+  /* Optional: set a max-width or width */
+  /* width: 80%; */
+}
+.navbar-collapse {
+  display: flex !important;
+  justify-content: space-between;
+  align-items: center;
+}

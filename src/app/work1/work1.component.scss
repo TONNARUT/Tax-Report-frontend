@@ -1,0 +1,223 @@
+td, th {
+  min-width: 120px;
+  padding: 8px;
+  vertical-align: middle;
+}
+/* In your component's CSS */
+.readonly-cell {
+  min-width: 120px;
+  padding: 6px 12px;
+  display: inline-block;
+}
+
+th, td {
+  text-align: center;
+  vertical-align: middle;
+}
+
+table {
+  margin-left: auto;
+  margin-right: auto;
+  /* Optional: set a max-width or width */
+  /* width: 80%; */
+}
+.navbar-collapse {
+  display: flex !important;
+  justify-content: space-between;
+  align-items: center;
+}
+.custom-searchbar {
+  margin-left: 0 !important;   /* Move fully left */
+  margin-right: 16px;          /* Space before logout icon */
+  /* You can adjust margin-left as needed, e.g. 10px, 20px, etc. */
+}
+.highlight-row {
+  background-color: #e8f5e9; /* light green */
+  font-weight: bold;
+}
+.table-row-even {
+  background-color: #e6fcf5 !important;
+}
+.table-row-odd {
+  background-color: #ffffff !important;
+}
+.table-hover tbody tr:hover {
+  background-color: #b2f2e9 !important;
+}
+.add-user-btn {
+  background: linear-gradient(135deg, #27c518 0%, #32e641 100%);
+  color: #1eac94 !important;
+  border-radius: 50%;
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(32, 201, 151, 0.25), 0 1.5px 4px rgba(0,0,0,0.08);
+  transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+  font-size: 2rem;
+  margin: 0 auto;
+  border: none;
+  outline: none;
+  position: relative;
+  z-index: 1;
+}
+.add-user-btn:hover, .add-user-btn:focus {
+  background: linear-gradient(135deg, #38d9a9 0%, #20c997 100%);
+  color: #fff !important;
+  transform: scale(1.12) rotate(8deg);
+  box-shadow: 0 8px 24px rgba(32, 201, 151, 0.35), 0 2px 8px rgba(0,0,0,0.10);
+}
+.add-user-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  font-weight: bold;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.08));
+}
+::ng-deep .card,
+::ng-deep .modal-content {
+  background: #fff !important;
+  border-radius: 1.5rem !important;
+  box-shadow: 0 4px 24px 0 rgba(163,201,226,0.10) !important;
+}
+::ng-deep .btn-primary, 
+::ng-deep .btn-info, 
+::ng-deep .btn-outline-info {
+  background: #a3c9e2;
+  border: none;
+  color: #5a5a89;
+  font-weight: 600;
+  border-radius: 2rem;
+  transition: background 0.2s;
+}
+::ng-deep .btn-primary:hover, 
+::ng-deep .btn-info:hover, 
+::ng-deep .btn-outline-info:hover {
+  background: #b5ead7;
+  color: #5a5a89;
+}
+body {
+  background: linear-gradient(135deg, #e0e7ff 0%, #f0fdfa 100%) !important;
+  color: #5a5a89 !important;
+}
+.card, .modal-content {
+  background: #fff !important;
+  border-radius: 1.5rem !important;
+  box-shadow: 0 4px 24px 0 rgba(163,201,226,0.10) !important;
+}
+::ng-deep .table {
+  background: linear-gradient(135deg, #b5ead7 0%, #a3c9e2 100%);
+  border-radius: 1rem;
+  overflow: hidden;
+  color: #5a5a89;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.05rem;
+}
+
+::ng-deep .table th {
+  background: rgba(255,255,255,0.85);
+  color: #5a5a89;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border: none;
+}
+
+::ng-deep .table td {
+  background: transparent;
+  color: #5a5a89;
+  border: none;
+}
+
+::ng-deep .table-row-even td,
+::ng-deep .table-row-odd td {
+  background: transparent !important;
+}
+
+::ng-deep .add-user-btn {
+  background: #b5ead7 !important;   /* pastel green-blue */
+  color: #218838 !important;        /* deep green for the plus icon/text */
+  border-radius: 1.5rem !important;
+  font-weight: 700;
+  border: none !important;
+  box-shadow: 0 2px 8px 0 rgba(163,201,226,0.10);
+  transition: background 0.2s, color 0.2s;
+}
+
+::ng-deep .add-user-btn:hover {
+  background: #a3c9e2 !important;   /* pastel blue on hover */
+  color: #fff !important;
+}
+
+::ng-deep .table thead th, ::ng-deep .table thead {
+  border: none !important;
+}
+
+::ng-deep .table-bordered {
+  border: none !important;
+}
+::ng-deep .add-user-btn .add-user-icon i {
+  color: #218838 !important;
+  font-size: 1.3rem;
+}
+.big-pastel-title {
+  font-family: 'Poppins', 'Montserrat', 'Segoe UI', Arial, sans-serif;
+  font-size: 2.7rem;
+  font-weight: 700;
+  color: #5a5a89;
+  background: linear-gradient(90deg, #b5ead7 0%, #a3c9e2 100%);
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 2px;
+  margin-left: 2rem;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 2px 8px rgba(163,201,226,0.10);
+}
+.pastel-chart-btn {
+  background: #b5ead7 !important;   /* pastel green-blue */
+  color: #218838 !important;        /* deep green for icon/text */
+  border: none !important;
+  border-radius: 2rem !important;
+  font-weight: 600;
+  box-shadow: 0 2px 8px 0 rgba(163,201,226,0.10);
+  transition: background 0.2s, color 0.2s;
+}
+
+.pastel-chart-btn:hover {
+  background: #a3c9e2 !important;   /* pastel blue on hover */
+  color: #fff !important;
+}
+.navbar,
+.navbar * {
+  font-family: 'Poppins', 'Montserrat', 'Segoe UI', Arial, sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: 1px;
+}
+
+.navbar-brand, .navbar-nav .nav-link {
+  font-size: 1.2rem;
+  color: #fff !important;
+  transition: color 0.2s;
+}
+
+.navbar-nav .nav-link.active,
+.navbar-nav .nav-link:hover {
+  color: #fdfdfd !important;
+  text-shadow: 0 2px 8px rgba(255,255,255,0.10);
+}
+
+.btn, .navbar .btn {
+  font-family: 'Poppins', 'Montserrat', 'Segoe UI', Arial, sans-serif !important;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border-radius: 2rem;
+}
+.big-navbar-brand {
+  font-size: 2.2rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 2px;
+  color: #fff !important;
+  font-family: 'Poppins', 'Montserrat', 'Segoe UI', Arial, sans-serif;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.10);
+}

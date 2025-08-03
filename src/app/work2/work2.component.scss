@@ -1,0 +1,90 @@
+body {
+  font-family: 'Kanit', sans-serif;
+}
+/* Add border between columns */
+nz-table.bordered-table ::ng-deep th,
+nz-table.bordered-table ::ng-deep td {
+  border-right: 1px solid #dee2e6;
+}
+
+/* Remove border from last column */
+nz-table.bordered-table ::ng-deep th:last-child,
+nz-table.bordered-table ::ng-deep td:last-child {
+  border-right: none;
+}
+
+/* Optional: Add border bottom to rows */
+nz-table.bordered-table ::ng-deep tbody tr {
+  border-bottom: 1px solid #dee2e6;
+}
+body, html {
+  overflow-x: hidden;
+}
+.rainbow-wrapper {
+  min-height: 100vh;
+  width: 100%;               // Use 100% instead of 100vw
+  margin: 0;
+  padding: 5px;             /* Add breathing room */
+  box-sizing: border-box;
+  background: linear-gradient(
+    270deg,
+    red,
+    orange,
+    yellow,
+    green,
+    blue,
+    indigo,
+    violet
+  );
+  background-size: 3000% 3000%;
+  animation: rainbowFlow 10s linear infinite;
+  overflow-x: hidden;        /* Prevent horizontal scroll if needed */
+}
+
+/* Optional: make container slightly transparent to see rainbow through */
+.bg-white {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Rainbow animation */
+@keyframes rainbowFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+
+
+
+@keyframes rainbowSwap {
+  0%   { background-color: #ff0000; } /* red */
+  14%  { background-color: #ff7f00; } /* orange */
+  28%  { background-color: #ffff00; } /* yellow */
+  42%  { background-color: #00ff00; } /* green */
+  57%  { background-color: #0000ff; } /* blue */
+  71%  { background-color: #4b0082; } /* indigo */
+  85%  { background-color: #8b00ff; } /* violet */
+  100% { background-color: #ff0000; } /* loop back to red */
+}
+
+.btn-rainbow {
+  color: white;
+  animation: rainbowSwap 5s linear infinite;
+  border: none;
+  transition: background-color 0.3s ease;
+}
+
+/* Optional: keep text white and no outline on focus */
+.btn-rainbow:focus, .btn-rainbow:hover {
+  color: white;
+  outline: none;
+  box-shadow: none;
+}
+
+.pie-chart-container {
+  width: 100%;     /* or fixed width like 600px */
+  height: 400px;   /* must have a fixed height */
+}

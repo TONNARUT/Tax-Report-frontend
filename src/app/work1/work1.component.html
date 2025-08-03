@@ -1,0 +1,578 @@
+<!-- Main navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4 py-3">
+  <div class="container-fluid">
+    <a class="navbar-brand big-navbar-brand" href="#">Main Menu</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-3"></ul>
+
+      <div class="d-flex align-items-center">
+        <!-- Download Excel option -->
+        <button class="btn btn-success  me-2"
+          (click)="openExcelPreview()"
+          title="Preview Excel"
+          style="vertical-align: middle; color: #fff;">
+          <i class="bi bi-file-earmark-excel"></i>
+          <span class="d-none d-md-inline">Download</span>
+        </button>
+        <!-- Download Jasper Report option-->
+        <button class="btn btn-danger me-2" 
+          (click)="downloadReport()" 
+          title="Download PDF Report" 
+          style="vertical-align: middle; color: #fff;">
+          <i class="bi bi-file-earmark-pdf"></i>
+          <span class="d-none d-md-inline">Download</span>
+        </button>
+        <!-- New Chart Button -->
+        <button 
+          class="btn pastel-chart-btn ms-2 me-2"
+          (click)="showCharts = !showCharts" 
+          title="Toggle Charts" 
+          type="button">
+          <i class="bi bi-bar-chart"></i>
+          <span class="d-none d-md-inline">Charts</span>
+        </button>
+        <!-- Filter Button-->
+        <button 
+          class="btn btn-warning me-2"
+          type="button"
+          data-toggle="collapse"
+          data-target="#sortCollapse"
+          aria-expanded="false"
+          aria-controls="sortCollapse"
+          title="Filter"
+          style="display: flex; align-items: center;">
+          <i class="bi bi-funnel-fill me-2"></i>Filter
+        </button>
+        <!-- logout icon -->
+        <a class="nav-link p-0" href="#" style="color: white; font-size: 1.7rem;" title="Log out">
+          <i class="bi bi-box-arrow-right"></i>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+<!-- ( ͡❛ ͜ʖ ͡❛) -->
+<!--TITLE-->
+<p style="font-size: 2rem; font-weight: bold; margin-left: 2rem;">User information</p>
+
+<!-- Gorgeous Collapsible Chart Section -->
+<div class="container my-4">
+  <div class="card shadow-lg border-0 rounded-4">
+    <div class="card-header bg-transparent border-0 d-flex align-items-center justify-content-between px-4 py-3">
+      <h4 class="mb-0 fw-bold text-primary">
+        <i class="bi bi-bar-chart-fill me-2"></i>
+        User Analytics Overview
+      </h4>
+      <button 
+        class="btn btn-outline-info rounded-pill px-4 fw-bold"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#chartCollapse"
+        aria-expanded="false"
+        aria-controls="chartCollapse"
+        (click)="showCharts = !showCharts"
+      >
+        <span *ngIf="!showCharts"><i class="bi bi-chevron-down"></i> Show Charts</span>
+        <span *ngIf="showCharts"><i class="bi bi-chevron-up"></i> Hide Charts</span>
+      </button>
+    </div>
+    <div [ngClass]="{'collapse': true, 'show': showCharts}" id="chartCollapse">
+      <div class="card-body py-4">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="p-3 bg-white rounded-4 shadow-sm h-100 d-flex flex-column justify-content-center align-items-center">
+              <div echarts [options]="barChartOptions" class="w-100" style="height:320px;"></div>
+              <div class="fw-semibold text-secondary mt-2">User Age Distribution</div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="p-3 bg-white rounded-4 shadow-sm h-100 d-flex flex-column justify-content-center align-items-center">
+              <div echarts [options]="pieChartOptions" class="w-100" style="height:320px;"></div>
+              <div class="fw-semibold text-secondary mt-2">Gender Ratio</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Filter dropdown from filter button -->
+<div class="dropdown mb-3">
+  <div class="dropdown-menu" aria-labelledby="sortDropdown">
+    <button
+      class="dropdown-item"
+      *ngFor="let col of allColumns"
+      (click)="onSortSelect(col)">
+      {{ col }}
+      <span *ngIf="sortColumn === col">
+        <i *ngIf="sortDirection === 'asc'" class="bi bi-caret-up-fill"></i>
+        <i *ngIf="sortDirection === 'desc'" class="bi bi-caret-down-fill"></i>
+      </span>
+    </button>
+  </div>
+</div>
+<div class="d-flex justify-content-end align-items-center mx-4 mt-2 mb-2">
+
+</div>
+
+<div class="collapse" id="sortCollapse">
+  <div class="card card-body" style="max-width: 2000px; margin-left: auto;">
+    
+    <!-- First Row -->
+    <div class="d-flex flex-wrap gap-3">
+      <!-- User ID -->
+      <div class="form-group mb-3" style="flex: 1;">
+        <label for="searchUserId" class="form-label">Search by User ID</label>
+        <input
+          type="text"
+          id="searchUserId"
+          class="form-control"
+          placeholder="Search by User ID"
+          [(ngModel)]="searchTermID"
+          (ngModelChange)="applyBackendFilter()"
+        />
+      </div>
+
+      <!-- Full Name -->
+      <div class="form-group mb-3" style="flex: 1;">
+        <label for="searchUserName" class="form-label">Search by Full Name</label>
+        <input
+          type="text"
+          id="searchUserName"
+          class="form-control"
+          placeholder="Search by Full Name"
+          [(ngModel)]="searchTermFullName"
+          (ngModelChange)="applyBackendFilter()"
+        />
+      </div>
+
+      <!-- Last Name -->
+      <div class="form-group mb-3" style="flex: 1;">
+        <label for="searchLastName" class="form-label">Search by Last Name</label>
+        <input
+          type="text"
+          id="searchLastName"
+          class="form-control"
+          placeholder="Search by Last Name"
+          [(ngModel)]="searchTermLastName"
+          (ngModelChange)="applyBackendFilter()"
+        />
+      </div>
+
+      <!-- Date of Birth -->
+      <div class="form-group mb-3" style="flex: 1;">
+        <label for="searchDob" class="form-label">Search by Date of Birth</label>
+        <input
+          type="text"
+          id="searchDoB"
+          class="form-control"
+          [maxDate]="today"
+          placeholder="Select Date of Birth"
+          bsDatepicker
+          [(ngModel)]="searchTermDoB"
+          [bsConfig]="{ dateInputFormat: 'YYYY-MM-DD' }"
+          autocomplete="off"
+          (ngModelChange)="applyBackendFilter()"
+        />
+      </div>
+    </div>
+
+    <!-- Second Row: Gender + Registration Date + Age + Registered By -->
+    <div class="d-flex flex-wrap gap-3">
+      <!-- Gender -->
+      <div class="form-group mb-3" style="flex: 1;">
+        <label for="searchGender" class="form-label">Filter by Gender</label>
+        <select
+          id="searchGender"
+          class="form-control"
+          [(ngModel)]="searchTermGender"
+          (ngModelChange)="applyBackendFilter()"
+        >
+          <option value="">All</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Male and Female">Male and Female</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <!-- Registration Date -->
+      <div class="form-group mb-3" style="flex: 1;">
+        <label for="searchRegistrationDate" class="form-label">Search by Registration Date</label>
+        <input
+          type="text"
+          id="searchRegistrationDate"
+          class="form-control"
+          placeholder="Search CreateDate(Requires time)"
+          [(ngModel)]="searchTermRegistrationDate"
+          (ngModelChange)="applyBackendFilter()"
+          autocomplete="off"
+        />
+      </div>
+
+      <!-- Age (moved to lower row) -->
+      <div class="form-group mb-3" style="flex: 1;">
+        <label for="searchAge" class="form-label">Search by Age</label>
+        <input
+          type="text"
+          id="searchAge"
+          class="form-control"
+          placeholder="Search by Age"
+          [(ngModel)]="searchTermAge"
+          (ngModelChange)="applyBackendFilter()"
+        />
+      </div>
+
+      <!-- Registered By -->
+      <div class="form-group" style="flex:1;">
+        <label for="registeredBy">Registered By</label>
+        <select
+          id="registeredBy"
+          name="registeredBy"
+          class="form-control"
+          [(ngModel)]="searchTermRegisteredBy"
+          required
+        >
+          <option value="">All</option>
+          <option>CEO</option>
+          <option>Admin</option>
+          <option>Staff</option>
+          <option>Manager</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+
+
+    <!--<div class="text-muted small mt-2">Results will update as you type.</div>-->
+    <div class="d-flex justify-content-center mt-3">
+  <button class="btn btn-secondary" (click)="clearAdvancedSearch()">
+    Clear
+  </button>
+  </div>
+  
+</div>
+</div>
+
+
+<!--TABLE-->
+<div class="d-flex justify-content-center my-4">
+  <div style="min-width: 900px; max-width: 1200px; width: 100%">
+    <nz-table
+      #basicTable
+      [nzData]="pagedUsers"
+      [nzFrontPagination]="false"
+      [nzShowPagination]="false"
+      [nzScroll]="{ x: '1000px' }"
+      class="table table-hover table-bordered align-middle shadow-sm rounded"
+      style="background: #fff; border-radius: 12px; overflow: hidden"
+    >
+      <thead class="thead-dark" style="background: #10399f; color: #b6c71c">
+        <tr>
+          <th *ngFor="let col of allColumns" style="vertical-align: middle; text-align: center; font-weight: 600; letter-spacing: 0.5px">
+            {{ col }}
+          </th>
+          <th style="vertical-align: middle; text-align: center">
+            <button
+              nz-button
+              nzType="default"
+              nzSize="large"
+              (click)="openAddUserModal()"
+              title="Add User"
+              class="add-user-btn"
+              style="border: none; outline: none"
+              data-toggle="modal"
+              data-target="#testModal"
+            >
+              <span class="add-user-icon">
+                <i nz-icon nzType="plus" nzTheme="outline"></i>
+              </span>
+            </button>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of basicTable.data; let i = index" 
+            [ngClass]="{'table-row-even': i % 2 === 0, 'table-row-odd': i % 2 !== 0}">
+          <td class="text-center fw-bold">{{ (currentPage - 1) * pageSize + i + 1 }}</td>
+          <td class="text-center">{{user['User ID']}}</td>
+          <td>{{user.name}} {{user.lastname}}</td>
+          <td class="text-center">{{formatToYYYYMMDD(user.birthday)}}</td>
+          <td class="text-center">{{user.age}}</td>
+          <td class="text-center">{{user.gender}}</td>
+          <td class="text-center">{{user.createDate | date:'yyyy/MM/dd'}}</td>
+          <td class="text-center">{{user.createBy}}</td>
+          <td class="text-center">
+            <button
+              nz-button
+              nzType="default"
+              data-toggle="modal"
+              data-target="#testModal"
+              (click)="openEditUserModal(getUserIndex(user))"
+              class="btn btn-outline-primary btn-sm me-1"
+              title="Edit"
+            >
+              <i class="bi bi-pencil"></i>
+            </button>
+            <button
+              *ngIf="!user.isEditing"
+              nz-button
+              nzType="danger"
+              data-toggle="modal"
+              data-target="#exampleModal"
+              (click)="setDeleteIndexById(user['User ID'])"
+              class="btn btn-outline-danger btn-sm"
+              title="Delete"
+            >
+              <i class="bi bi-trash"></i>
+            </button>
+            <button
+              *ngIf="user.isEditing"
+              nz-button
+              nzType="danger"
+              (click)="deleteRow(getUserIndex(user))"
+              class="btn btn-outline-danger btn-sm"
+              title="Delete"
+            >
+              <i class="bi bi-trash"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </div>
+</div>
+<!--table done!!!-->
+<div class="d-flex justify-content-center align-items-center my-4">
+  <button 
+    class="btn btn-outline-primary rounded-pill px-4 me-3 d-flex align-items-center"
+    (click)="currentPage = currentPage - 1" 
+    [disabled]="currentPage === 1">
+    <i class="bi bi-chevron-left me-2"></i> Previous
+  </button>
+  <span class="fw-bold mx-2 px-3 py-1 border rounded-pill bg-light text-primary" style="font-size: 1rem;">
+    Page {{ currentPage }} of {{ totalPages }}
+  </span>
+  <button 
+    class="btn btn-outline-primary rounded-pill px-4 ms-3 d-flex align-items-center"
+    (click)="currentPage = currentPage + 1" 
+    [disabled]="currentPage === totalPages">
+    Next <i class="bi bi-chevron-right ms-2"></i>
+  </button>
+</div>
+
+<!-- Modal for delete confirmation -->
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Confirm Deletion</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        Are you sure you want to delete this user?
+        <p class="text-danger">This action cannot be undone.</p>
+        <p class="text-muted">User ID: {{ deleteUserId }}</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-danger" (click)="deleteAndClose()">Delete permanently</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal for adding/editing user -->
+<div class="modal fade" id="testModal" tabindex="-1" role="dialog" aria-labelledby="testModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="testModalLabel">Add New User</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <form (ngSubmit)="saveNewUser()" #userForm="ngForm">
+
+        <div class="modal-body">
+<!-- Read-only User ID -->
+<div class="mb-3">
+  <label for="userId" class="form-label">User ID</label>
+  <input 
+    type="text" 
+    id="userId" 
+    class="form-control" 
+    [value]="newUser['User ID']" 
+    readonly
+  />
+</div>
+
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              class="form-control"
+              [(ngModel)]="newUser.fullname"
+              required
+            />
+          </div>
+
+
+ <div class="form-group">
+  <label for="dob">Date of Birth</label>
+  <input
+  autocomplete="off"
+    type="text"
+    class="form-control"
+    placeholder="Select birthdate"
+    bsDatepicker
+    [bsConfig]="{ dateInputFormat: 'YYYY-MM-DD' }"
+    [(ngModel)]="newUser.birthday"
+    name="dob"
+    [maxDate]="today"
+    required
+    #dobRef="ngModel"
+    (ngModelChange)="onBirthdateChange($event)"
+    [ngClass]="{'is-invalid': dobRef.invalid && (dobRef.dirty || dobRef.touched)}"
+  />
+  <div *ngIf="dobRef.invalid && (dobRef.dirty || dobRef.touched)" class="invalid-feedback">
+    Birthdate is required and cannot be in the future.
+  </div>
+  <div *ngIf="newUser['Date of Birth']" class="alert alert-info mt-2 p-2">
+    Selected Date: <strong>{{newUser.birthday }}</strong>
+  </div>
+  <div *ngIf="newUser.birthday" class="alert alert-success mt-2 p-2">
+    Age: <strong>{{getAge(newUser.birthday)}}</strong>
+  </div>
+</div>
+
+          <div class="form-group">
+            
+            <label for="gender">Gender</label>
+            <select
+              id="gender"
+              name="gender"
+              class="form-control"
+              [(ngModel)]="newUser.gender"
+              required
+            >
+              <option value="" disabled>Select gender</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </div>
+          
+   <!-- Date of Registration field with bsDatepicker -->
+<div class="form-group">
+  <label for="dateRegistration">Date of Registration</label>
+  <input
+  autocomplete="off"
+  type="text"
+  id="dateRegistration"
+  name="dateRegistration"
+  class="form-control"
+  placeholder="Select registration date"
+  bsDatepicker
+  container="body"
+  placement="top"
+  [readOnly]="isEditMode"
+  [(ngModel)]="newUser.createDate"
+  [bsConfig]="{ dateInputFormat: 'YYYY/MM/DD' }"
+  [maxDate]="today"
+  required
+  #regDate="ngModel"
+  [ngClass]="{'is-invalid': regDate.invalid && (regDate.dirty || regDate.touched)}"
+/>
+  <div *ngIf="regDate.invalid && (regDate.dirty || regDate.touched)" class="invalid-feedback">
+    Registration date is required and cannot be in the future.
+  </div>
+</div>
+          <div class="form-group">
+            <label for="Registered By">Registered By</label>
+            <select
+              id="Registered By"
+              name="Registered By"
+              class="form-control"
+              [(ngModel)]="newUser.createBy"
+              required
+            >
+              <option value="" disabled>Select gender</option>
+              <option>CEO</option>
+              <option>Admin</option>
+              <option>Staff</option>
+              <option>Manager</option>
+              <option>Other</option>
+            </select>
+          </div>
+          
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+          <button
+                type="submit"
+                class="btn"
+                [class.btn-primary]="isEditMode"
+                [class.btn-success]="!isEditMode"
+                [disabled]="!userForm.form.valid">
+                {{ isEditMode ? 'Save' : 'Add User' }}
+              </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+<!--<pre>{{ users | json }}</pre-->
+
+<!-- Excel Preview Modal -->
+<div class="modal fade" tabindex="-1" [class.show]="showExcelPreview" [style.display]="showExcelPreview ? 'block' : 'none'" style="background:rgba(0,0,0,0.3);">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Excel Preview</h5>
+        <button type="button" class="btn-close" (click)="closeExcelPreview()"></button>
+      </div>
+      <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+        <div style="overflow-x:auto;">
+          <table class="table table-bordered table-striped align-middle" style="min-width:1200px;">
+            <thead>
+              <tr>
+                <th *ngFor="let col of defaultColumns">{{ col }}</th>
+                <th *ngFor="let col of extraColumns">{{ col }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let row of previewExcelData">
+                <td *ngFor="let col of defaultColumns">{{ row[col] }}</td>
+                <td *ngFor="let col of extraColumns">{{ row[col] }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-success" (click)="downloadExcel(); closeExcelPreview()">Download Excel</button>
+        <button class="btn btn-secondary" (click)="closeExcelPreview()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+

@@ -1,0 +1,17 @@
+<div class="container">
+  <h1>TABLE COMPONENT</h1>
+  <nz-table #basicTable [nzData]="listofData">
+    <thead class="thead-light">
+      <tr>
+        <th>date</th>
+        <th>color</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of basicTable.data">
+        <td>{{item.id}}</td>
+        <td>{{item.title}}</td>
+      </tr>
+    </tbody>
+  </nz-table>
+</div>
